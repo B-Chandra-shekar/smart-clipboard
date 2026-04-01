@@ -1,0 +1,35 @@
+{
+  "name": "smart-clipboard",
+  "version": "1.0.0",
+  "description": "Smart Clipboard Manager - auto-detects and categorizes clipboard content",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --win dir"
+  },
+  "build": {
+    "appId": "com.smartclipboard.app",
+    "productName": "Smart Clipboard",
+    "win": {
+      "target": "dir",
+      "signAndEditExecutable": false
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "styles.css",
+      "package.json"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "auto-launch": "^5.0.6",
+    "electron-store": "^8.2.0"
+  }
+}

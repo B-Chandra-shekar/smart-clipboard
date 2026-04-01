@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Clipboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Title Bar -->
+  <div class="titlebar" id="titlebar">
+    <div class="titlebar-title">📋 Smart Clipboard</div>
+    <div class="titlebar-controls">
+      <button class="titlebar-btn theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <div class="theme-icon-wrapper">
+          <svg class="theme-icon sun-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="theme-icon moon-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </div>
+      </button>
+      <button class="titlebar-btn minimize" onclick="clipboardAPI.windowMinimize()" aria-label="Minimize">─</button>
+      <button class="titlebar-btn close" onclick="clipboardAPI.windowClose()" aria-label="Close">✕</button>
+      <button class="titlebar-btn quit" onclick="clipboardAPI.appQuit()" aria-label="Quit app" title="Quit app">⏻</button>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="search-bar">
+    <input type="text" id="search" placeholder="Search clipboard history..." aria-label="Search clipboard history">
+    <button class="clear-btn" id="clearAll" aria-label="Clear all unpinned items" title="Clear unpinned">🗑️</button>
+  </div>
+
+  <!-- Category Tabs -->
+  <div class="tabs" role="tablist" aria-label="Content categories">
+    <button class="tab active" role="tab" aria-selected="true" data-filter="all">All</button>
+    <button class="tab" role="tab" aria-selected="false" data-filter="text">📄 Text</button>
+    <button class="tab" role="tab" aria-selected="false" data-filter="code">💻 Code</button>
+    <button class="tab" role="tab" aria-selected="false" data-filter="link">🔗 Links</button>
+    <button class="tab" role="tab" aria-selected="false" data-filter="image">🖼️ Images</button>
+    <button class="tab" role="tab" aria-selected="false" data-filter="snippet">📋 Snippets</button>
+    <button class="tab" role="tab" aria-selected="false" data-filter="sensitive">🔒 Sensitive</button>
+    <button class="tab" role="tab" aria-selected="false" data-filter="color">🎨 Colors</button>
+  </div>
+
+  <!-- Clipboard Items -->
+  <div class="items-container" id="items" role="list" aria-label="Clipboard history"></div>
+
+  <!-- Empty State -->
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">📋</div>
+    <p>Copy something to get started</p>
+    <p class="empty-sub">Press Ctrl+Alt+V to toggle this window</p>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
